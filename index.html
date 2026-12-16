@@ -197,8 +197,8 @@ const scenes=[
  h:`<div class="aura"></div><div class="wrap duo">${phone('23:58')}<div class="col" style="flex:1"><span class="tag">הכיתה מחליטה</span><h2>מה שולחים?</h2><div>הסוללה של נועה<div class="meter" style="width:min(420px,80vw)"><i style="width:20%"></i></div></div><div class="opts"></div></div></div>`,
  go:s=>{const box=$('.chat',s),o=$('.opts',s),bar=$('.meter i',s);let step=0,p=20;
  const q=[[['שטויות, יהיה בסדר!',-5,'אתם לא מבינים'],['מה בדיוק היה קשה במבחן?',25,'בעיקר השאלות בפונקציות. באלגברה הסתדרתי'],['נכון, מתמטיקה זה לא לכולם',-15,'ידעתי']],
- [['אז לא הכול נכשל. מה עזר לך באלגברה?',30,'תרגלתי עם שירה. לא חשבתי על זה'],['את חייבת לגשת, אין ברירה',-10,'תפסיקו'],['גם אני נכשלתי פעם',5,'כן?']],
- [['רוצה לתרגל פונקציות עם שירה פעם אחת, ואז להחליט?',25,'אולי... פעם אחת אני יכולה'],['תעשי מה שבא לך',-10,'טוב'],['את הכי חכמה שיש!',0,'זה לא עוזר']]];
+ [['אז לא הכול נכשל. מה עזר לך באלגברה?',30,'תרגלתי עם הדר. לא חשבתי על זה'],['את חייבת לגשת, אין ברירה',-10,'תפסיקו'],['גם אני נכשלתי פעם',5,'כן?']],
+ [['רוצה לתרגל פונקציות עם הדר פעם אחת, ואז להחליט?',25,'אולי... פעם אחת אני יכולה'],['תעשי מה שבא לך',-10,'טוב'],['את הכי חכמה שיש!',0,'זה לא עוזר']]];
  chat(box,[['noa','אז? אין טעם, נכון?']]);
  function ask(){o.innerHTML='';if(step>=q.length){o.innerHTML=`<div class="glass">${p>=80?'<h2 class="grad">״אולי אנסה״</h2><p>מה בתשובות החזיר לה תחושת שליטה?</p>':'<p>נועה עדיין תקועה. מה אפשר לשאול אחרת?</p><button class="btn">לנסות שוב</button>'}</div>`;if(p>=80)burst();else $('button',o).onclick=()=>show(cur);return}
  [...q[step]].sort(()=>Math.random()-.5).forEach(([t,d,r])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{o.innerHTML='';p=Math.min(100,Math.max(5,p+d));bar.style.width=p+'%';step++;chat(box,[['me',t],['noa',r]],900);later(ask,2800)};o.append(b)})}ask()}},
